@@ -1,0 +1,241 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #f6f7f9;
+  --fg: #16181d;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --accent: #3b82f6;
+  --danger: #dc2626;
+  --border: color-mix(in srgb, var(--muted) 30%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --fg: #e8eaed;
+    --muted: #9aa0a6;
+    --card: #1a1d23;
+    --danger: #ef4444;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--fg);
+  padding: 1.25rem clamp(1rem, 4vw, 2rem) 3rem;
+}
+
+header h1 { font-size: 1.5rem; margin: 0 0 0.25rem; }
+header p { margin: 0; }
+
+.muted { color: var(--muted); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin: 1rem 0;
+}
+
+.section-title { font-weight: 600; margin-bottom: 0.6rem; }
+
+.lib-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.lib-head .section-title { margin-bottom: 0; }
+
+button {
+  font: inherit;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+button:hover:not(:disabled) { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+button.primary { padding: 0.55rem 1.2rem; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 85%, black); }
+
+button.ghost {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--border);
+}
+button.ghost:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--muted) 15%, transparent);
+  border-color: var(--muted);
+}
+
+/* 危险操作：描边红，悬停填红 */
+button.remove {
+  background: transparent;
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+button.remove:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  border-color: var(--danger);
+}
+
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  font-weight: 600;
+}
+button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 85%, black);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 25%, transparent);
+}
+
+.lib-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.lib-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  background: var(--bg);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9rem;
+  word-break: break-all;
+}
+
+.lib-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.finding > button { flex-shrink: 0; margin-top: 0.15rem; }
+
+#toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0.5rem;
+}
+#toolbar .spacer { flex: 1; }
+#progress { font-size: 0.85rem; word-break: break-all; }
+
+#summary { margin: 0.25rem 0 0.75rem; font-size: 0.9rem; }
+
+.results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.finding {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+}
+.finding:has(input:checked) { border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); }
+
+/* 悬停或点击后的当前行：加强色，点击后固定在当前行，移开鼠标不丢 */
+.finding:hover, .finding.active {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  background: color-mix(in srgb, var(--accent) 7%, var(--card));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.finding input[type="checkbox"] {
+  margin-top: 0.3rem;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--danger);
+  flex-shrink: 0;
+}
+
+.finding .info { flex: 1; min-width: 0; }
+.finding .path {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.88rem;
+  word-break: break-all;
+}
+.finding .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  align-items: center;
+}
+
+.badge {
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+.badge.dir { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, transparent); }
+.badge.file { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+
+.finding .reason { color: var(--danger); }
+
+.popover {
+  position: fixed;
+  z-index: 100;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px color-mix(in srgb, black 32%, transparent);
+  padding: 0.8rem 0.9rem;
+  width: 300px;
+  max-width: min(420px, calc(100vw - 16px));
+}
+
+.pop-text { font-weight: 600; font-size: 0.92rem; }
+
+.pop-path {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--muted);
+  word-break: break-all;
+  margin-top: 0.3rem;
+  max-height: 4.5em;
+  overflow: hidden;
+}
+
+.pop-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  margin-top: 1rem;
+}

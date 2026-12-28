@@ -1,0 +1,17 @@
+.idea
+.vscode
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+vendor
+config.json
+release
+node_modules/
+/dist/
+/build/
+/.mygo/
+*.miora

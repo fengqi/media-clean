@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>媒体库清理</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>媒体库清理</h1>
+      <p class="muted">扫描媒体库中主视频文件已丢失的残留目录和元数据文件</p>
+    </header>
+
+    <section id="libs" class="card">
+      <div class="lib-head">
+        <div class="section-title">媒体库目录</div>
+        <button id="addLibBtn">添加媒体库…</button>
+      </div>
+      <ul id="libList" class="lib-list"></ul>
+    </section>
+
+    <div id="toolbar">
+      <span id="progress" class="muted"></span>
+      <span class="spacer"></span>
+      <button id="checkAllBtn" class="ghost" hidden>全选 / 全不选</button>
+      <button id="deleteBtn" class="danger" disabled>删除选中项</button>
+    </div>
+
+    <div id="summary" class="muted" hidden></div>
+
+    <ul id="results" class="results"></ul>
+
+    <div id="empty" class="empty muted">
+      添加媒体库后，点对应库的「扫描」按钮开始检查，残留项目会显示在这里。
+    </div>
+
+    <div id="confirmPop" class="popover" hidden>
+      <div id="confirmText" class="pop-text"></div>
+      <div id="confirmPath" class="pop-path" hidden></div>
+      <div class="pop-actions">
+        <button id="confirmCancel" class="ghost">取消</button>
+        <button id="confirmOk" class="danger">删除</button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
